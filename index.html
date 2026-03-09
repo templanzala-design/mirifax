@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rifa Solidaria · Gana un viaje</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Estilos personalizados -->
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+  <!-- MODAL TÉRMINOS Y CONDICIONES -->
+  <div id="modalTyC" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="sticky top-0 bg-white border-b p-6 flex justify-between items-center">
+        <h2 class="text-2xl font-bold text-indigo-600">📋 Términos y Condiciones</h2>
+        <button id="closeModalBtn" class="text-gray-400 hover:text-gray-600 text-3xl">&times;</button>
+      </div>
+      <div class="p-6 space-y-4 text-sm leading-relaxed">
+        <!-- CAMBIA ESTE TEXTO POR TUS TÉRMINOS -->
+        <p><strong>1. Participación:</strong> Al comprar un boleto aceptas las bases del sorteo.</p>
+        <p><strong>2. Pago:</strong> Transferencia bancaria a la cuenta indicada.</p>
+        <p><strong>3. Verificación:</strong> 24-48 h hábiles para verificar pago.</p>
+        <p><strong>4. Edad mínima:</strong> 18 años.</p>
+        <p class="text-xs text-gray-500 border-t pt-4">* Este sitio no procesa pagos; el participante debe pagar desde su banco y subir el comprobante.</p>
+      </div>
+      <div class="border-t p-6 flex justify-end">
+        <button id="aceptarTyC" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-8 rounded-xl transition">Acepto los Términos</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main id="mainContent" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 hidden">
+
+    <!-- SECCIÓN 1: HERO (CAMBIA LOS TEXTOS) -->
+    <section class="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-3xl text-white p-8 md:p-12 mb-10 shadow-xl">
+      <div class="flex flex-col md:flex-row items-center gap-8">
+        <div class="flex-1">
+          <h1 class="text-4xl md:text-5xl font-extrabold mb-4">🎉 Rifa: Viaje a París ✈️</h1>
+          <p class="text-xl opacity-90 mb-2">Disfruta de 3 noches en hotel 4* + vuelos incluidos.</p>
+          <p class="text-lg font-semibold">📅 Sorteo: <span class="bg-white text-indigo-700 px-4 py-1 rounded-full">15 de junio de 2025</span></p>
+          <p class="text-2xl mt-4">💰 Precio por boleto: <span class="font-black">10 €</span></p>
+        </div>
+        <div class="flex-1">
+          <!-- CAMBIA LA URL DE LA IMAGEN -->
+          <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&auto=format" alt="París" class="rounded-2xl shadow-2xl w-full h-64 object-cover">
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: SELECTOR DE BOLETOS -->
+    <section class="bg-white rounded-2xl shadow-md p-6 mb-8">
+      <h2 class="text-2xl font-bold mb-6 text-gray-700">🎟️ ¿Cuántos boletos quieres?</h2>
+      <div class="flex flex-col md:flex-row items-start md:items-center gap-6">
+        <div class="flex items-center border-2 border-gray-300 rounded-full overflow-hidden">
+          <button id="decrementBtn" class="px-5 py-3 text-2xl bg-gray-100 hover:bg-gray-200 transition">−</button>
+          <input type="number" id="cantidad" value="1" min="1" max="10" class="w-16 text-center text-xl font-semibold border-none focus:ring-0">
+          <button id="incrementBtn" class="px-5 py-3 text-2xl bg-gray-100 hover:bg-gray-200 transition">+</button>
+        </div>
+        <div class="text-xl">
+          <span class="font-medium">Total: </span>
+          <span id="totalPagar" class="text-3xl font-bold text-indigo-600">10 €</span>
+        </div>
+        <div class="md:ml-auto bg-indigo-50 p-4 rounded-xl">
+          <p class="text-sm text-gray-600">Tu código de referencia (inclúyelo en el pago):</p>
+          <p id="codigoReferencia" class="font-mono text-lg font-bold text-indigo-700 bg-white px-4 py-2 rounded border border-indigo-200 inline-block mt-1">RIFA-20250309-7B3F</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: DATOS DE PAGO (CAMBIA CON TUS DATOS BANCARIOS) -->
+    <section class="bg-white rounded-2xl shadow-md p-6 mb-8 border-l-8 border-indigo-400">
+      <h2 class="text-2xl font-bold mb-4 text-gray-700">💳 Datos para transferencia</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-lg">
+        <div><span class="font-semibold">Banco:</span> Banco Ejemplo S.A.</div>
+        <div><span class="font-semibold">Titular:</span> Asociación Rifa Solidaria</div>
+        <div><span class="font-semibold">CBU / IBAN:</span> ES12 3456 7890 1234 5678 9012</div>
+        <div><span class="font-semibold">Monto exacto:</span> <span id="montoTransferencia" class="font-black">10 €</span></div>
+      </div>
+      <p class="mt-4 text-sm bg-yellow-50 p-3 rounded-lg">⚠️ <strong>Importante:</strong> Incluye el código <span id="refConcepto" class="font-mono bg-gray-200 px-2 py-1 rounded">RIFA-20250309-7B3F</span> en el concepto de la transferencia.</p>
+    </section>
+
+    <!-- SECCIÓN 4: FORMULARIO -->
+    <section class="bg-white rounded-2xl shadow-md p-6 mb-8">
+      <h2 class="text-2xl font-bold mb-6 text-gray-700">📝 Completa tus datos</h2>
+      <form name="rifa" method="POST" data-netlify="true" enctype="multipart/form-data" id="formRifa" class="space-y-5">
+        <input type="hidden" name="form-name" value="rifa" />
+        <input type="hidden" name="codigo-referencia" id="hiddenReferencia" value="" />
+
+        <!-- honeypot anti-spam -->
+        <p class="hidden">
+          <label>No llenes esto: <input name="bot-field" /></label>
+        </p>
+
+        <div>
+          <label class="block font-medium mb-1">Nombre completo *</label>
+          <input type="text" name="nombre" required class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-indigo-300" placeholder="Ej. Ana Pérez">
+        </div>
+        <div>
+          <label class="block font-medium mb-1">Email *</label>
+          <input type="email" name="email" required class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-indigo-300" placeholder="tucorreo@ejemplo.com">
+        </div>
+        <div>
+          <label class="block font-medium mb-1">Teléfono *</label>
+          <input type="tel" name="telefono" id="telefono" required class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-indigo-300" placeholder="+34 600 123 456">
+        </div>
+        <div>
+          <label class="block font-medium mb-1">Código de referencia (prellenado) *</label>
+          <input type="text" name="ref-participante" id="refParticipante" readonly class="w-full bg-gray-100 border border-gray-300 rounded-xl px-4 py-3 text-gray-600">
+        </div>
+        <div>
+          <label class="block font-medium mb-1">Comprobante de pago (JPG, PNG, PDF - máx 10 MB) *</label>
+          <input type="file" name="comprobante" accept=".jpg,.jpeg,.png,.pdf" required class="w-full border border-gray-300 rounded-xl px-4 py-2">
+          <p class="text-sm text-gray-500 mt-1" id="fileError"></p>
+        </div>
+        <div class="flex items-start gap-3">
+          <input type="checkbox" id="aceptoCheckbox" required class="mt-1 w-5 h-5 text-indigo-600">
+          <label for="aceptoCheckbox" class="text-sm">Acepto los <button type="button" id="verTyCModal" class="text-indigo-600 underline">Términos y Condiciones</button> *</label>
+        </div>
+        <button type="submit" id="btnEnviar" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 rounded-xl text-lg transition shadow-md">💸 Enviar y marcar como pagado</button>
+      </form>
+    </section>
+
+    <!-- SECCIÓN 5: CONFIRMACIÓN -->
+    <div id="mensajeConfirmacion" class="bg-green-100 border-l-8 border-green-600 text-green-900 p-8 rounded-2xl hidden mb-8">
+      <h3 class="text-3xl font-bold mb-4">✅ ¡Gracias por participar!</h3>
+      <p id="confirmacionTexto" class="text-lg">Recibimos tu solicitud. Verificaremos tu pago en 24–48 h hábiles y enviaremos tus boletos por correo.</p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center text-xs text-gray-500 p-4 border-t">
+    <p>Este sitio no procesa pagos; el participante debe pagar desde su banco y subir el comprobante. Las rifas pueden estar reguladas; verifica requisitos legales en tu jurisdicción.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

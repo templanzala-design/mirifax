@@ -1,0 +1,35 @@
+/* estilos.css - Personalizaciones */
+
+#telefono {
+  letter-spacing: 0.5px;
+}
+
+button, input, .modal {
+  transition: all 0.2s ease;
+}
+
+#modalTyC {
+  backdrop-filter: blur(4px);
+}
+
+button:focus-visible, input:focus-visible, a:focus-visible {
+  outline: 3px solid #818cf8;
+  outline-offset: 2px;
+}
+
+input[type="file"] {
+  font-size: 0.95rem;
+}
+
+@media (max-width: 640px) {
+  h1 {
+    font-size: 2rem !important;
+  }
+  .text-3xl {
+    font-size: 1.75rem !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
